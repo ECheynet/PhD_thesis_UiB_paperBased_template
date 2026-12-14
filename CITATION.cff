@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this template, please cite it using the information below."
+type: software
+title: "LaTeX template for an article-based PhD thesis at UiB"
+authors:
+  - family-names: Cheynet
+    given-names: Etienne
+  - family-names: Malekmohammadi
+    given-names: Shokoufeh
+abstract: >-
+  A LaTeX template for an article-based PhD thesis at the University of Bergen.
+  It includes a synopsis, worked examples, individual papers and optional
+  covers for the UiB book format and ISO B5. An A4 interior is also available.
+keywords:
+  - LaTeX
+  - PhD thesis
+  - University of Bergen
+  - article-based thesis

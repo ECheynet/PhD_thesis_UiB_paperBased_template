@@ -4,7 +4,7 @@
 
 [Preview the complete thesis (PDF)](PhD_thesis_UiB_paperBased_template.pdf) · [Open the main LaTeX file](MAIN.tex) · [Citation information](CITATION.cff)
 
-This template helps PhD candidates at the University of Bergen (UiB) write a synopsis (*kappe*) that connects their papers. It typesets the thesis directly at **170 × 240 mm**, so you can check figure labels, tables and equations at their final printed size as you write.
+This template helps PhD candidates at the University of Bergen (UiB) write a synopsis (*kappe*) that connects their papers. By default, it typesets the thesis directly at **170 × 240 mm**, so you can check figure labels, tables and equations at their final printed size as you write.
 
 This is an independent template. Check your faculty’s requirements and [Avhandlingsportalen](https://avhandling.uib.no/en/) before submitting or ordering printed copies.
 
@@ -52,7 +52,17 @@ Update the list of papers, research questions, diagram and discussion. Refer to 
 
 ## Page size and printing
 
-The default book size is close to B5. The ISO B5 preset uses different dimensions. For an A4 interior, add `a4paper` to the document class options in `MAIN.tex`. A4 mode disables the outer covers automatically.
+Select the page size by editing the active `\documentclass` line at the top of [MAIN.tex](MAIN.tex). Use one of these three settings and recompile from scratch.
+
+| Format | Page size | Document class |
+| --- | --- | --- |
+| UiB book (default) | 170 × 240 mm | `\documentclass[12pt,openright]{book}` |
+| ISO B5 | 176 × 250 mm | `\documentclass[12pt,openright,b5paper]{book}` |
+| A4 | 210 × 297 mm | `\documentclass[12pt,openright,a4paper]{book}` |
+
+Both book formats keep the same 120 × 190 mm text area. UiB uses 25 mm margins on all sides. ISO B5 uses 28 mm at the sides and 30 mm at the top and bottom. The cover artwork stays centred at its original size on both. A4 uses 40 mm margins and automatically disables the outer covers.
+
+Choose the size requested by your printer. If you intend to print at 170 × 240 mm, keep the default throughout writing and submission.
 
 Choose the pages to include using the two switches in `MAIN.tex`. The colophon is the copyright and publication information on the reverse of the title page.
 

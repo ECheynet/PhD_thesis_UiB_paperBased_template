@@ -1,0 +1,67 @@
+% !TEX encoding = UTF-8 Unicode
+% Main file of the UiB PhD thesis template (article-based thesis). Compile this file; see README.md.
+\documentclass[12pt,openright]{book} % Add a4paper for an A4 interior.
+% For a personal PDF, keep both switches true.
+% If the print shop supplies all four pages, set both switches to false.
+\newif\ifShowCovers
+\ShowCoverstrue         % \ShowCoversfalse omits front and back covers
+\newif\ifShowTitlePages
+\ShowTitlePagestrue     % \ShowTitlePagesfalse omits the title page and colophon
+
+% ---- Thesis information: edit these lines ----
+\newcommand{\ThesisAuthor}{First name Last name}
+\newcommand{\ThesisTitle}{Title of the thesis: short, specific and without abbreviations}
+\newcommand{\ThesisSubtitle}{}    % optional; leave empty if none
+\newcommand{\ThesisDegree}{Dissertation for the degree of Philosophiae Doctor (PhD)}
+\newcommand{\ThesisUniversity}{University of Bergen}
+\newcommand{\ThesisYear}{\the\year}  % year of submission, e.g. 2027
+\newcommand{\ThesisDate}{\today}     % date under the Acknowledgements, e.g. 15 March 2027
+\newcommand{\ThesisISBNprint}{978-82-308-XXXX-X} % ISBNs from Skipnes when you order the printing
+\newcommand{\ThesisISBNpdf}{978-82-308-XXXX-X}
+% ----------------------------------------------
+
+\input{texFiles/settings}
+
+\begin{document}
+
+\ifShowCovers
+  \pagenumbering{alph}
+  \input{texFiles/cover}
+\fi
+\frontmatter
+\ifShowTitlePages
+  \include{texFiles/titlepage}
+  \include{texFiles/copyright}
+\fi
+\include{texFiles/dedication} % optional
+\include{texFiles/Preface}
+\include{texFiles/acknowledgements}
+\include{texFiles/00-abstract}
+\include{texFiles/01-abstrakt}
+\include{texFiles/listAbbrevSymbols}
+\include{texFiles/listPapers}
+\tableofcontents
+
+\mainmatter
+\part{Synopsis}
+\include{texFiles/1-introduction}
+\include{texFiles/2-background}
+\include{texFiles/3-methods}
+\include{texFiles/4-field_campaigns} % optional: delete this line if the thesis has no measurements
+\include{texFiles/5-paperSummary}
+\include{texFiles/6-conclusions}
+\include{texFiles/7-appendix}
+
+\backmatter % the reference list below becomes an unnumbered chapter
+\phantomsection\addcontentsline{toc}{chapter}{\bibname} % list the references in the table of contents
+\bibliographystyle{apacite}
+\bibliography{references}
+
+\part{Scientific papers} % add or remove papers as needed
+\include{texFiles/paper1_pdf}
+\include{texFiles/paper2_pdf}
+\include{texFiles/paper3_pdf}
+
+\ifShowCovers\input{texFiles/backcover}\fi
+
+\end{document}

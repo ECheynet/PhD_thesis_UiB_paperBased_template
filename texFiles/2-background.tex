@@ -1,0 +1,68 @@
+\chapter{Scientific background}
+\label{ch:background}
+% Replace the text of this chapter with your own. Keep the examples of figures, tables and equations until you no longer need them.
+% Give only the background needed to understand the papers, not a textbook on the field.
+
+The Background presents the established knowledge needed to understand the thesis: the main concepts, physical processes, models and previous findings. Organise it around the research question, not as a catalogue of topics. Leave out anything the reader does not need to follow the papers. Support each factual claim with a primary source: a peer-reviewed article, a scientific book, an official report, a standard or a documented data set.
+
+\section{Citations}
+\label{sec:citations}
+
+Store every reference in \texttt{references.bib} and cite it with a command; never type references by hand. Use \verb|\citet{}| when the authors are part of the sentence:
+\begin{quote}
+	\citet{grieg2024ran} measured the wind profile over the North Sea.
+\end{quote}
+Use \verb|\citep{}| for a citation in parentheses, and separate several keys with commas:
+\begin{quote}
+	The wind profile is close to logarithmic in neutral conditions \citep{holberg2019fundamentals, grieg2024ran}.
+\end{quote}
+Cite only sources you have read, and check that each one supports the statement it is attached to.
+
+\section{Equations}
+\label{sec:equations}
+
+Introduce each equation in a sentence, treat it as part of that sentence, and define every symbol with its unit. In neutral conditions, the mean wind speed increases with height as
+\begin{equation}
+	\overline{u}(z) = \frac{u_*}{\kappa} \ln\left(\frac{z}{z_0}\right),
+	\label{eq:logprofile}
+\end{equation}
+where $\overline{u}$ is the mean wind speed (\unit{\metre\per\second}), $z$ the height above the surface (\unit{\metre}), $u_*$ the friction velocity (\unit{\metre\per\second}), $\kappa \approx 0.4$ the von Kármán constant, and $z_0$ the roughness length (\unit{\metre}). Refer to it with \verb|\cref{}|: \cref{eq:logprofile} gives the wind speed at hub height from a measurement closer to the surface. Number only the equations you refer to; use \verb|equation*| for the others.
+
+Write numbers with units using \texttt{siunitx}, so the units stay upright and correctly spaced: \verb|\qty{8.5}{\metre\per\second}| gives \qty{8.5}{\metre\per\second}, and \verb|\unit{\metre}| gives \unit{\metre}. Do not write units as letters in math mode, such as \verb|$8.5 m/s$|.
+
+\section{Figures}
+\label{sec:figures}
+
+Introduce every figure in the text and say what it shows: \Cref{fig:example} shows the measurement setup. Do not write ``the figure below'', because \LaTeX\ may move the figure to another page.
+\begin{figure}[t!]
+	\centering
+	\includegraphics[width=0.7\linewidth]{dragonSpaceship} % replace with your own file in figures/
+	\caption{Write a complete caption below the figure. Define symbols, abbreviations, colours and line styles, so that the figure can be understood without the text. Photo: ESA/A.~Gerst, \href{https://creativecommons.org/licenses/by-sa/2.0/}{CC BY-SA 2.0}, resized.}
+	\label{fig:example}
+\end{figure}
+\begin{itemize}
+	\item Place figures at the top or bottom of a page with \verb|[t!]| or \verb|[b!]|; do not force them in place with \verb|[h]| or \verb|[H]|.
+	\item Put the caption below the figure and the \verb|\label| immediately after the caption.
+	\item Make text in the figure about the same size as the caption text.
+	\item Use PDF for plots and diagrams, and JPG for photographs or 2D visualization.
+	\item Draw sketches yourself. If you adapt a figure from another source, write ``Adapted from'' followed by \verb|\citet{key}| in the caption.
+\end{itemize}
+
+\section{Tables}
+\label{sec:tables}
+
+Introduce every table in the text and state its main message: \Cref{tab:example} lists typical roughness lengths. Put the caption above the table, give units in the column headings, and use the \texttt{booktabs} rules \verb|\toprule|, \verb|\midrule| and \verb|\bottomrule| without vertical lines.
+\begin{table}[tb]
+	\centering
+	\caption{Typical roughness lengths $z_0$ for different surfaces (illustrative values).}
+	\label{tab:example}
+	\begin{tabular*}{0.7\linewidth}{@{\extracolsep{\fill}}lc}
+		\toprule
+		Surface & $z_0$ (\unit{\metre}) \\
+		\midrule
+		Open sea & 0.0002 \\
+		Grassland & 0.03 \\
+		Forest & 1.0 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}

@@ -1,0 +1,49 @@
+\chapter{Methods}
+\label{ch:methods}
+% Replace the text of this chapter with your own. Field campaigns and measurement sites go in the next chapter.
+% Give only what is needed to understand and reproduce the papers; the details stay in the papers.
+
+The Methods chapter explains how the work was done, so that another researcher could reproduce the main results. In a thesis based on papers, summarise the methods common to the papers and refer to each paper for the details; do not copy the method sections of the papers. Define every key concept and symbol, give the key equations, and explain why you chose each method. A sketch of the setup, drawn by yourself, often helps the reader more than a paragraph of text.
+
+\section{Overview}
+\label{sec:methods-overview}
+
+Start with an overview that links each paper to its data and methods, as in \cref{tab:methods-overview}.
+\begin{table}[tb]
+	\centering
+	\caption{Data and methods used in each paper (example).}
+	\label{tab:methods-overview}
+	\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll}
+		\toprule
+		Paper & Data & Main method \\
+		\midrule
+		\Cref{ch:paper1} & Laboratory experiment & Comparison with a reference \\
+		\Cref{ch:paper2} & Ship-based measurements & Spectral analysis \\
+		\Cref{ch:paper3} & Field campaign & Statistical analysis \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\section{Data and processing}
+\label{sec:processing}
+
+Describe the instruments, the data sets and every processing step: filtering, quality control, averaging and corrections. State each numerical choice and its reason. Write ``Data with a signal-to-noise ratio below \qty{-22}{\decibel} were removed, following the manufacturer's recommendation'', not ``Poor-quality data were removed''. Use the past tense for what you did: ``The data were averaged over \qty{10}{\minute}.''
+
+\section{Analysis}
+\label{sec:analysis}
+
+Present the equations you use to obtain the results, and define every symbol with its unit. Write related equations in one \verb|align| environment, so that they line up at the equals sign. For example, the agreement between a measured quantity $x_i$ and a reference $y_i$ was quantified with the bias $B$ and the root-mean-square error $E$:
+\begin{align}
+	B &= \dfrac{1}{N}\sum_{i=1}^{N} \left(x_i - y_i\right), \label{eq:bias}\\
+	E &= \sqrt{\dfrac{1}{N}\sum_{i=1}^{N} \left(x_i - y_i\right)^2}, \label{eq:rmse}
+\end{align}
+where $N$ is the number of samples. $B$ and $E$ have the same unit as $x_i$. \Cref{eq:bias,eq:rmse} were applied to each 10-minute period.
+
+When you write an \verb|align| environment:
+\begin{itemize}
+	\item Put \verb|&| just before the equals sign of each line, and end every line except the last with \verb|\\|.
+	\item Give each line you refer to its own \verb|\label|, and refer to it with \verb|\cref|.
+	\item Treat the equations as part of the sentence: here each line ends with a comma because the sentence continues with ``where''. Do not leave a blank line before ``where'', or it starts a new paragraph.
+\end{itemize}
+
+Name the software and important packages, with version numbers, and cite them when a reference exists. Document your own code and data in \cref{app:code}.

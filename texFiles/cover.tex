@@ -1,0 +1,34 @@
+% Front cover for the 170 x 240 mm book. Coordinates in mm from the top left.
+% The title and subtitle grow upwards together, away from the blue panel.
+\clearpage
+\thispagestyle{empty}
+\AddToHookNext{shipout/background}{%
+  \put(0,0){%
+    \begin{tikzpicture}[overlay,x=1mm,y=-1mm,
+      every node/.style={inner sep=0pt,outer sep=0pt,text=UiBcovertext}]
+      \fill[UiBcoverblue] (10,123.74) rectangle (160,230);
+      \ifdefempty{\ThesisSubtitle}{\def\TitleBottom{106}}{\def\TitleBottom{113.5}}
+      \node[anchor=south west] at (32.38,\TitleBottom) {%
+        \CoverBlock{96mm}{%
+          {\CoverSerif\fontsize{27bp}{30bp}\selectfont\ThesisTitle\par}%
+          \IfSubtitle{\vspace{4.3mm}%
+            {\CoverSans\fontsize{14bp}{17bp}\selectfont\ThesisSubtitle\par}}%
+        }};
+      % The degree always follows the last line of the author's name.
+      \node[anchor=north west] at (32.38,130.1) {%
+        \CoverBlock{60mm}{%
+          {\CoverSans\fontsize{19bp}{22bp}\selectfont\ThesisAuthor\par}%
+          \vspace{3.0mm}%
+          {\CoverSans\fontsize{11bp}{13.2bp}\selectfont
+           \ThesisDegree\\
+           \ThesisUniversity, Norway\\
+           \ThesisYear\par}%
+        }};
+      \node at (41.55,213.93) {\UiBSeal{18.6mm}};
+      \node[anchor=west,text=black] at (54.95,213.93) {%
+        \CoverSerif\fontsize{14bp}{16bp}\selectfont
+        \resizebox{77.5mm}{!}{\textls[160]{\MakeUppercase{\ThesisUniversity}}}};
+    \end{tikzpicture}%
+  }%
+}
+\null\clearpage

@@ -1,0 +1,69 @@
+\chapter{Introduction}
+\label{ch:introduction}
+% About 4--5 pages. The reader should know after this chapter: why the topic matters, what is not yet known, what the thesis asks, what is new, and how the chapters and papers fit together.
+% Order: motivation -> knowledge gap -> objective and approach -> research questions -> contributions -> thesis structure with visual abstract.
+
+% ---- Motivation: from the broad context to your topic (about 1 page) ----
+\placeholder{Open with a specific fact, number or event, supported by a reference. Example: ``Europe plans to install \qty{84}{\giga\watt} of offshore wind capacity by 2030 \citep{grieg2024ran}.'' Avoid commonplace openings such as ``Climate change is one of the greatest challenges of our time.''} \placeholder{Narrow down, paragraph by paragraph, from the broad context to the specific problem your thesis addresses.}
+
+% ---- Knowledge gap (about 1--2 pages) ----
+\placeholder{Summarise what is already known and what has been tried, citing the key studies. Do not write a full literature review: that belongs in \cref{ch:background}. End with the gap: what is still unknown or not yet possible, and why that matters. Example: ``Direct observations of this process offshore are scarce \citep{holberg2019fundamentals}.''}
+
+% ---- Objective, approach and added value (about half a page) ----
+\placeholder{State the objective in one sentence: ``This thesis aims to ...''. Explain briefly how you address it (data, method, measurement strategy) and why this approach closes the gap.}
+
+\section{Research questions} \label{sec:research_questions}
+% Aim for one research question per paper. If a paper also contributes to a second question, say so here and add the arrow in the visual abstract.
+
+This thesis addresses one overarching research question:
+\begin{quote}
+	\placeholder{Overarching research question, as one direct question.}
+\end{quote}
+To answer it, the thesis addresses three sub-questions, each answered mainly by one paper:
+\begin{description}
+	\item[RQ1:] \placeholder{Sub-question answered by Paper I.}
+	\item[RQ2:] \placeholder{Sub-question answered by Paper II.}
+	\item[RQ3:] \placeholder{Sub-question answered by Paper III.}
+\end{description}
+
+
+
+\placeholder{In one or two sentences, explain how the answers to RQ1--RQ3 together answer the overarching question.}
+
+The main contributions of this thesis are:
+\begin{itemize}
+	\item \placeholder{A new method, measurement technique, model or data set.}
+	\item \placeholder{A new observation or result, with a number if possible.}
+	\item \placeholder{A validation or comparison not done before.}
+\end{itemize}
+% Each contribution must be supported by a paper. Avoid "first-of-its-kind" unless you can show it.
+
+\section{Thesis structure}
+\label{sec:structure}
+
+\placeholder{Describe how the thesis is organised and how the chapters build on each other, mentioning the main result briefly. Example: ``The thesis consists of a synopsis (Part I) and three papers (Part II). \Cref{ch:background} introduces the ... needed to interpret the results. \Cref{ch:methods} describes ..., and \cref{ch:field_measurements} the campaigns that provided the data for Papers II and III. \Cref{ch:summary} summarises the papers, and \cref{ch:conclusions} answers the research questions and shows that ...''}
+
+\Cref{fig:visual-abstract} shows how the papers answer the research questions.
+\begin{figure}[tb]
+	\centering
+	% Visual abstract drawn with TikZ: edit the text in brackets, or replace the picture with your own figure.
+	\begin{tikzpicture}[
+		box/.style={draw, rounded corners, align=center, font=\small, minimum height=1.1cm},
+		rq/.style={box, text width=3.3cm, fill=blue!8},
+		paper/.style={box, text width=3.3cm, fill=gray!10},
+		arrow/.style={-{Stealth}, thick}]
+		\node[box, text width=11cm, fill=blue!15] (main) {\textbf{Overarching research question}\\ {[short version]}};
+		\node[rq, below=1cm of main] (rq2) {\textbf{RQ2}\\ {[short version]}};
+		\node[rq, left=0.5cm of rq2] (rq1) {\textbf{RQ1}\\ {[short version]}};
+		\node[rq, right=0.5cm of rq2] (rq3) {\textbf{RQ3}\\ {[short version]}};
+		\node[paper, below=1cm of rq1] (p1) {\textbf{Paper I}\\ {[data and method]}};
+		\node[paper, below=1cm of rq2] (p2) {\textbf{Paper II}\\ {[data and method]}};
+		\node[paper, below=1cm of rq3] (p3) {\textbf{Paper III}\\ {[data and method]}};
+		\foreach \i in {1,2,3} {
+			\draw[arrow] (p\i) -- (rq\i);
+			\draw[arrow] (rq\i.north) -- (rq\i.north |- main.south);
+		}
+	\end{tikzpicture}
+		\caption{Visual abstract of the thesis. Each paper answers one sub-question (RQ1--RQ3), and together the answers address the overarching research question. \placeholder{This is one possible structure: a paper may also contribute to a second sub-question, shown by an extra arrow. Adapt the boxes and arrows to your thesis.}}
+	\label{fig:visual-abstract}
+\end{figure}

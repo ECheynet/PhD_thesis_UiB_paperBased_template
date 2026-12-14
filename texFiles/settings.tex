@@ -1,0 +1,146 @@
+% Packages and settings of the UiB PhD thesis template.
+% Students do not need to edit this file: the thesis information is in MAIN.tex.
+% Add a package only when you need it: fewer packages means fewer conflicts.
+
+\ifdefined\pdfminorversion \pdfminorversion=7 \fi % include papers saved as PDF 1.7 without warnings
+
+%% ---- Page layout: UiB print format 17 x 24 cm, or A4 if chosen in MAIN.tex ----
+\ifdim\paperwidth=210mm
+  \ShowCoversfalse % The covers are designed for the book format only.
+  \usepackage[margin=40mm]{geometry} % A4
+\else
+  \usepackage[paperwidth=170mm,paperheight=240mm,margin=25mm]{geometry} % 17 x 24 cm
+\fi
+\renewcommand{\baselinestretch}{1.06} % slightly more space between lines
+\frenchspacing                        % one space after a full stop
+\raggedbottom                         % white space at the end of a chapter, not in the middle of a page
+\setcounter{tocdepth}{1}              % table of contents shows chapters and sections
+
+%% ---- Language, font and encoding ----
+\usepackage[T1]{fontenc}               % correct hyphenation and characters such as æ, ø, å, «»
+\usepackage[norsk,UKenglish]{babel}    % main language last; norsk is for the Norwegian abstract
+\usepackage{mathptmx}                  % Times font
+\usepackage{amsmath}
+\usepackage{microtype}                 % better spacing and line breaks
+
+%% ---- Units: write \qty{10}{\metre\per\second}, \unit{\metre}, \num{1e-3} ----
+\usepackage{siunitx}
+
+%% ---- Figures and tables: always placed at the top or bottom of a page with [tb] ----
+\usepackage{graphicx}
+\graphicspath{{figures/}}              % figures are looked up in figures/
+\usepackage{subcaption}                % subfigures (a), (b); also loads caption
+\usepackage{booktabs,tabularx}         % \toprule, \midrule, \bottomrule; tables with text columns
+\renewcommand{\topfraction}{0.85}      % let floats fill most of a page top or bottom,
+\renewcommand{\bottomfraction}{0.6}    % so that LaTeX does not push them to pages of their own
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage{tikz}                      % drawings, e.g. the visual abstract in the Introduction
+\usetikzlibrary{arrows.meta,positioning}
+
+%% ---- Lists and included PDFs ----
+\usepackage{enumitem}
+\newlist{abbrv}{itemize}{1}            % list of abbreviations and symbols
+\setlist[abbrv,1]{label=,labelwidth=1in,align=parleft,itemsep=0.1\baselineskip,leftmargin=!}
+\usepackage{pdfpages}                  % \includepdf for the papers
+
+%% ---- Template placeholders: \placeholder{text} prints [text] in grey. Replace each one with your own text. ----
+\usepackage{xcolor}
+\newcommand{\placeholder}[1]{\textcolor{gray}{[#1]}}
+
+%% ---- Covers: original LaTeX text, TikZ panels and the supplied vector seal ----
+\definecolor{UiBcoverblue}{cmyk}{0.16,0.02,0,0}
+\definecolor{UiBcovertext}{cmyk}{0,0,0,0.95}
+% Select T1 cover fonts once. These choices do not change the thesis body.
+\IfFileExists{T1EBGaramond-LF.fd}{%
+  \newcommand{\CoverSerif}{\usefont{T1}{EBGaramond-LF}{m}{n}}%
+  \typeout{UiB cover serif: EB Garamond}%
+}{%
+  \newcommand{\CoverSerif}{\usefont{T1}{ptm}{m}{n}}%
+  \typeout{UiB cover serif: Times (fallback)}%
+}
+\IfFileExists{T1SourceSansThree-TLF.fd}{%
+  \newcommand{\CoverSans}{\usefont{T1}{SourceSansThree-TLF}{l}{n}}%
+  \typeout{UiB cover sans: Source Sans 3 Light}%
+}{%
+  \IfFileExists{T1SourceSansPro-TLF.fd}{%
+    \newcommand{\CoverSans}{\usefont{T1}{SourceSansPro-TLF}{l}{n}}%
+    \typeout{UiB cover sans: Source Sans Pro Light}%
+  }{%
+    \newcommand{\CoverSans}{\usefont{T1}{phv}{m}{n}}%
+    \typeout{UiB cover sans: Helvetica (fallback)}%
+  }%
+}
+\newcommand{\UiBSeal}[1]{\includegraphics[width=#1]{logos/UiBmerkegrayscaleV8.pdf}}
+\usepackage{etoolbox}
+\newcommand{\IfSubtitle}[1]{\ifdefempty{\ThesisSubtitle}{}{#1}}
+% Let the title and author wrap within separate blocks. Only scale down if
+% the block exceeds its vertical allowance. Keep normal-size text otherwise.
+\newsavebox{\CoverBox}
+\newcommand{\CoverBlock}[2]{%
+  \sbox{\CoverBox}{\parbox{110mm}{%
+    \linespread{1}\selectfont\raggedright
+    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \hyphenpenalty=10000\relax #2}}%
+  \ifdim\dimexpr\ht\CoverBox+\dp\CoverBox\relax>#1\relax
+    \PackageWarning{UiBcover}{Long cover text scaled down. Check readability}%
+    \resizebox*{!}{#1}{\usebox{\CoverBox}}%
+  \else
+    \usebox{\CoverBox}%
+  \fi}
+
+%% ---- References: \citet{key} -> Grieg et al. (2024); \citep{key} -> (Grieg et al., 2024) ----
+\usepackage[natbibapa]{apacite}
+
+%% ---- Headers and footers ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{emptypage}          % blank pages have no header and no page number
+\fancypagestyle{plain}{% first page of a chapter: no header, no page number
+	\fancyhf{}
+	\renewcommand{\headrulewidth}{0pt}
+}
+\setlength{\headheight}{15pt}
+\renewcommand{\chaptermark}[1]{\markboth{\small #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\small \thesection\ #1}}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}  % page number on the outer edge
+\fancyhead[LO]{\rightmark}   % odd pages: current section
+\fancyhead[RE]{\leftmark}    % even pages: current chapter
+
+%% ---- Chapter titles: bold, ragged right, no hyphenation ----
+\usepackage{titlesec}
+\newcommand{\chapterfont}{\normalfont\bfseries\huge\raggedright\hyphenpenalty=10000}
+\titleformat{\chapter}[display]{\chapterfont}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{name=\chapter,numberless}[display]{\chapterfont}{}{0pt}{\Huge} % unnumbered chapters
+
+%% ---- Links and cross-references (load last) ----
+\usepackage[colorlinks,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={\ThesisTitle}, pdfauthor={\ThesisAuthor}}
+\def\UrlBreaks{\do\/\do-}    % long URLs may break after / and -
+\usepackage{cleveref}        % \cref{fig:x} -> Fig. 1; \Cref{fig:x} at the start of a sentence -> Figure 1
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+
+%% ---- Paper chapters: \customchapter{Title} gives "Paper I", "Paper II", ... ----
+% Refer to a paper with \cref{ch:paper1} -> Paper I.
+\newcounter{paper}
+\renewcommand{\thepaper}{\Roman{paper}}
+\crefname{paper}{Paper}{Papers}
+\Crefname{paper}{Paper}{Papers}
+\newcommand{\customchapter}[1]{%
+	\stepcounter{paper}%
+	\titleformat{name=\chapter,numberless}[display]{\chapterfont}{Paper \thepaper}{20pt}{\Huge}%
+	\chapter*{#1}%
+	\titleformat{name=\chapter,numberless}[display]{\chapterfont}{}{0pt}{\Huge}%
+	\addtocounter{paper}{-1}\refstepcounter{paper}% anchor for \label and \cref
+	\addcontentsline{toc}{chapter}{Paper \thepaper: #1}%
+	\markboth{\small Paper \thepaper}{\small Paper \thepaper}%
+}

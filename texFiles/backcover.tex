@@ -1,0 +1,20 @@
+% Keep the inside back cover blank and the outside back cover on an even page.
+\cleardoublepage
+\thispagestyle{empty}\null\clearpage
+\thispagestyle{empty}
+\AddToHookNext{shipout/background}{%
+  \put(0,0){%
+    \begin{tikzpicture}[overlay,x=1mm,y=-1mm,
+      every node/.style={inner sep=0pt,outer sep=0pt,text=UiBcovertext}]
+      \fill[UiBcoverblue] (10,10) rectangle (160,230);
+      \node at (85,144.62) {\UiBSeal{42.5mm}};
+      \node[anchor=base] at (85,181.61) {%
+        \CoverSerif\fontsize{19bp}{22bp}\selectfont uib.no};
+      \ifdefempty{\ThesisISBNprint}{}{%
+        \node[anchor=base] at (85,222.87) {%
+          \CoverSans\fontsize{11bp}{13bp}\selectfont ISBN: \ThesisISBNprint};
+      }%
+    \end{tikzpicture}%
+  }%
+}
+\null\clearpage
